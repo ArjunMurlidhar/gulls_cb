@@ -1,6 +1,7 @@
 #include "lightcurveFitter.h"
 #include "detectionCuts.h"
 #include "cbEffectiveLens.h"
+#include "fsplGate.h"
 
 #include <algorithm>
 #include <cmath>
@@ -75,9 +76,12 @@ void detectionCuts(struct filekeywords* Paramfile, struct event *Event, struct o
     {
       lightcurveFitter(Paramfile, World, Event);
       reset_pllx();
-      // No |umin| < 10 rs gate: planetary perturbations can show finite-source
-      // effects far from the peak.
-      if(Event->PSPL[obsgroup].chisq>Paramfile->minChiSquared)
+      // Event->u0 is the source impact parameter of this series: the catalog
+      // u0, or the cb_u0 / effective-host seed installed for a dual curve.
+      // Event->rs is the catalog source radius. Event->umin is not u0.
+      if(fspl_fit_warranted(Event->u0, Event->rs,
+			    Event->PSPL[obsgroup].chisq,
+			    Paramfile->minChiSquared))
 	{
 	  Event->flag_needFS[obsgroup]=1;
 	  lightcurveFitter_FS(Paramfile, World, Event);

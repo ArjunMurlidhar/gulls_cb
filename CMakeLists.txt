@@ -210,6 +210,14 @@ add_executable(test_cb_effective_lens.x
   "${SRC_DIR}/cbEffectiveLens.cpp"
   "${SRC_DIR}/testing/test_cb_effective_lens.cpp"
 )
+
+add_executable(test_fspl_gate.x
+  "${SRC_DIR}/testing/test_fspl_gate.cpp"
+)
+target_include_directories(test_fspl_gate.x PRIVATE "${SRC_DIR}")
+set_target_properties(test_fspl_gate.x PROPERTIES
+  RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin"
+)
 target_include_directories(test_cb_effective_lens.x PRIVATE "${SRC_DIR}")
 set_target_properties(test_cb_effective_lens.x PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin"
